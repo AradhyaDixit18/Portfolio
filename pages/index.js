@@ -52,7 +52,7 @@ export default function Home() {
               <p className="folio-lede">I build web applications, mobile interfaces, and applied AI tools.</p>
               <div className="folio-actions">
                 <a className="folio-button" href="#work">Explore my work</a>
-                <a className="folio-textlink" href="https://velto-studios.github.io/">Velto Studios</a>
+                <a className="folio-textlink" href="https://velto-studio-portfolio.simplejuice9.chatgpt.site/">Velto Studios</a>
               </div>
             </div>
             <figure className="folio-field" data-fluid="personal">

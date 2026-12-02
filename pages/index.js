@@ -29,7 +29,7 @@ const Home = () => (
         bg={useColorModeValue('whiteAlpha.500', 'whiteAlpha.200')}
         css={{ backdropFilter: 'blur(10px)' }}
       >
-        Hello, I&apos;m an Web app developer based in India!
+        Full-stack engineering for web, mobile, and applied AI.
       </Box>
 
       <Box display={{ md: 'flex' }}>
@@ -37,7 +37,7 @@ const Home = () => (
           <Heading as="h2" variant="page-title">
             Aradhya Dixit
           </Heading>
-          <p>Digital Craftsman (Developer / Designer )</p>
+          <p>Software Engineer · Full-stack Web, Mobile &amp; Applied AI</p>
         </Box>
         <Box
           flexShrink={0}
@@ -71,11 +71,10 @@ const Home = () => (
           Work
         </Heading>
         <Paragraph>
-          Aradhya is a freelance and a full-stack developer based in Kanpur with a
-          passion for building digital services/stuff he wants. He has a knack
-          for all things launching products, from planning and designing all the
-          way to solving real-life problems with code. When not online, he loves
-          hanging out with his camera.
+          I’m a software engineer based in Kanpur, India. I build web
+          applications, mobile interfaces, and applied AI tools. I focus on
+          turning a specific product requirement into working software that
+          people can use and maintain.
         </Paragraph>
         <Box align="center" my={4}>
           <NextLink href="/works" passHref scroll={false}>
@@ -83,16 +82,27 @@ const Home = () => (
               My portfolio
             </Button>
           </NextLink>
+          <Button
+            as="a"
+            href="https://velto-studios.github.io/"
+            variant="outline"
+            colorScheme="teal"
+            m={2}
+          >
+            Velto Studios portfolio
+          </Button>
         </Box>
       </Section>
 
       <Section delay={0.2}>
         <Heading as="h3" variant="section-title">
-          Bio
+          Experience &amp; Education
         </Heading>
         <BioSection>
-          <BioYear>2005</BioYear>
-          Born in Kanpur,India.
+          <BioYear>Jul 2026</BioYear>
+          Joined Sirak Studios as a remote, part-time Full Stack Web
+          Developer through Grow Your Staff / Acube Business and Technologies
+          Solutions Pvt. Ltd.
         </BioSection>
         <BioSection>
           <BioYear>2022-Now</BioYear>

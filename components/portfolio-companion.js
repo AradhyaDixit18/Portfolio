@@ -29,7 +29,7 @@ export default function PortfolioCompanion() {
     const scene = new THREE.Scene()
     const camera = new THREE.PerspectiveCamera(33, 1, .1, 70)
     camera.position.set(0, 2.65, 7.8)
-    camera.lookAt(0, .85, 0)
+    camera.lookAt(0, 1, 0)
     scene.add(new THREE.HemisphereLight(0xfff2df, 0x544481, 1.35))
     const keyLight = new THREE.DirectionalLight(0xffe0b4, 1.25)
     keyLight.position.set(-3, 5, 4)
@@ -46,7 +46,7 @@ export default function PortfolioCompanion() {
       new THREE.MeshBasicMaterial({ color: 0x5b407a, transparent: true, opacity: .13 })
     )
     shadow.rotation.x = -Math.PI / 2
-    shadow.scale.set(1.25, .72, 1)
+    shadow.scale.set(1.45, .83, 1)
     scene.add(shadow)
 
     const state = pose.current
@@ -62,7 +62,6 @@ export default function PortfolioCompanion() {
     let handledAction = 0
     let handledReset = 0
     let bounceStart = -10
-    let recenter = false
 
     function draw(stamp) {
       frame = 0
@@ -73,7 +72,6 @@ export default function PortfolioCompanion() {
       if (handledReset !== state.reset) {
         handledReset = state.reset
         gazeX = gazeY = 0
-        recenter = true
       }
       if (handledAction !== state.action) {
         handledAction = state.action
@@ -145,11 +143,10 @@ export default function PortfolioCompanion() {
         gazeX = ((event.clientX - bounds.left) / bounds.width - .5) * 2
         gazeY = ((event.clientY - bounds.top) / bounds.height - .5) * 2
       }
-      recenter = false
       requestDraw()
     })
     listen(element, 'lostpointercapture', () => { pointer = null })
-    listen(element, 'pointerleave', () => { if (!recenter) gazeX = gazeY = 0 })
+    listen(element, 'pointerleave', () => { gazeX = gazeY = 0 })
     listen(element, 'keydown', event => {
       const steps = { ArrowLeft: [-.19, 0], ArrowRight: [.19, 0], ArrowUp: [0, -.12], ArrowDown: [0, .12] }
       if (!steps[event.key]) return
@@ -178,7 +175,7 @@ export default function PortfolioCompanion() {
       const bounds = new THREE.Box3().setFromObject(model)
       const center = bounds.getCenter(new THREE.Vector3())
       const size = bounds.getSize(new THREE.Vector3())
-      const scale = 2.85 / Math.max(size.x, size.y, size.z)
+      const scale = 4.35 / Math.max(size.x, size.y, size.z)
       model.scale.setScalar(scale)
       model.position.set(-center.x * scale, -bounds.min.y * scale + .045, -center.z * scale)
       animal.add(model)

@@ -88,34 +88,37 @@
 .cinematic-track[data-scene-compact] :is(.scene-chapters,.scene-captions) { visibility: hidden; }
 .folio-immersive .folio-section { background: #100d1bd6; box-shadow: 0 0 24px 10px #100d1b77; }
 .studio-immersive .studio-content { background: linear-gradient(118deg,#17121bdd,#21131eea 73%,#170f17ed); }
-.folio .scene-art .dog-scene {
-  width: 100%; height: 100%; min-height: 0; aspect-ratio: auto;
-  border: 0; overflow: visible; background: transparent; box-shadow: none;
+.scene-art .portfolio-world {
+  position: relative; width: 100%; height: 100%; margin: 0;
+  display: grid; grid-template-rows: minmax(0,1fr) auto;
 }
-.folio .scene-art .dog-scene figcaption {
-  justify-content: flex-end; padding: .4rem 0; background: transparent; border: 0;
+.world-stage { position: relative; min-height: 0; min-width: 0; cursor: grab; touch-action: pan-y; }
+.world-stage canvas { display: block; position: absolute; inset: 0; width: 100%; height: 100%; }
+.world-stage:focus-visible { outline-offset: -4px; border-radius: .7rem; }
+[data-world-hover] .world-stage { cursor: pointer; }
+[data-world-dragging] .world-stage { cursor: grabbing; }
+.world-loading { display: grid; place-items: center; height: 100%; color: #eee0f3bd; }
+.world-controls { position: relative; padding: 0 .25rem; color: #eee0f3; }
+.world-controls .world-help { font-size: .875rem; color: #eee0f3be; margin: 0 0 .5rem; }
+.world-stops {
+  display: flex; flex-wrap: wrap; gap: .32rem; align-items: center;
 }
-.folio .scene-art .dog-scene figcaption > div:first-child { margin-right: auto; }
-.folio .scene-art .dog-controls button { background: #1c1426cc; }
-.folio .scene-art .dog-orbit {
-  inset: 12% 7% 22%; border-color: var(--scene-line);
-  transform: rotate(-22deg) scaleY(.55) translateY(calc(var(--scene-drift,0px) * .35));
+.world-stops :is(a,button), .world-selection a {
+  display: inline-flex; align-items: center; min-height: 2.25rem; font: inherit; font-size: .875rem;
+  padding: .21rem .62rem; color: #f5eaf4; background: #191020ed; border: 1px solid var(--scene-line);
+  border-radius: .3rem; text-decoration: none; cursor: pointer;
 }
-.folio .scene-art .dog-grid { inset: 32% 0 2%; }
+.world-stops :is(a,button):hover, .world-stops a[aria-current] { background: #302039; color: var(--scene-color); }
+.world-stops button { margin-left: auto; }
+.world-selection { display: flex; align-items: center; justify-content: space-between; gap: .65rem; min-height: 2.8rem; font-size: .875rem; }
+.world-selection a { white-space: nowrap; color: var(--scene-color); }
+.world-selection a[hidden], [data-world]:not([data-world-ready]) :is(.world-help,[data-world-reset],.world-selection) { display: none; }
+.world-controls .world-selection p { color: #eee0f3d1; margin: 0; }
+.studio-immersive .world-stops :is(a,button), .studio-immersive .world-selection a { background: #211017f2; }
+.world-loading + .scene-toolbar { pointer-events: none; }
 .studio-immersive .hero-copy { width: auto; }
-.studio-immersive .scene-art .bot-zone { inset: 0; width: 100%; max-width: none; }
-.studio-immersive .scene-art .bot-float { --cell: clamp(8px,1.25vw,17px); }
-.studio-immersive .scene-art .bot-model {
-  --scene-zoom: calc(1 + var(--scene-progress,0) * .23);
-  transform: rotateX(var(--bot-pitch,-8deg)) rotateY(calc(var(--bot-yaw,-24deg) + var(--scene-turn,0deg)))
-    scale(var(--scene-zoom));
-}
-.studio-immersive .scene-art .bot-shadow { opacity: calc(.9 - var(--scene-progress,0) * .32); }
-.studio-immersive .scene-art .bot-panel { justify-content: flex-end; padding-block: .4rem; }
-.studio-immersive .scene-art .bot-panel > span { margin-right: auto; }
 [data-motion-off] .cinematic-track { --scene-drift: 0px !important; --scene-turn: 0deg !important; }
 [data-motion-off] .cinematic-stage * { transition: none; animation: none; }
-[data-motion-off] .studio-immersive .scene-art .bot-model { --scene-zoom: 1; }
 [data-motion-off] [data-parallax] { translate: none; }
 @media (max-width: 760px) {
   .cinematic-track[data-scene-ready] { min-height: 205svh; }
@@ -130,8 +133,12 @@
   .folio .cinematic-stage .folio-actions, .studio-immersive .cinematic-stage .actions { margin-top: .95rem; }
   .studio-immersive .cinematic-stage h1 { margin-block: .55rem .72rem; }
   .studio-immersive .cinematic-stage .lede { font-size: 1.04rem; line-height: 1.5; }
-  .studio-immersive .scene-art .bot-float { --cell: clamp(7px,2.15vw,13px); }
   .scene-toolbar .scene-captions { display: none; }
+  .world-help, .world-controls .world-selection p {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+  }
+  .world-selection { position: absolute; right: .25rem; bottom: calc(100% + .25rem); min-height: 0; }
+  .world-stops :is(a,button), .world-selection a { min-height: 2rem; padding-inline: .43rem; }
 }
 @media (max-width: 620px) {
   .studio-immersive { --scene-top: 6.4rem; }

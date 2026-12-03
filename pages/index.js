@@ -7,7 +7,7 @@ import dynamic from 'next/dynamic'
 
 const PortfolioCompanion = dynamic(() => import('../components/portfolio-companion'), {
   ssr: false,
-  loading: () => <div className="dog-scene dog-loading">Loading the voxel dog…</div>
+  loading: () => <div className="world-loading">Loading the 3D workspace…</div>
 })
 const email = { service: 'service_velto_gmail', template: 'template_portfolio', publicKey: '_Gs-_QHYOo5DSi4P7' }
 
@@ -78,7 +78,7 @@ export default function Home() {
                 </nav>
                 <div className="scene-captions">
                   <p>Scroll to move through the scene.</p>
-                  <p>Drag the voxel dog to change your view.</p>
+                  <p>Explore the workspace or select a station.</p>
                   <p>Explore the projects below.</p>
                 </div>
                 <button className="scene-motion" type="button" data-motion-toggle>Pause motion</button>

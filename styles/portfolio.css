@@ -1,10 +1,10 @@
 body:has(.folio) { margin: 0; }
 .folio {
-  --surface: #f2f4fb;
-  --text: #111529;
-  --muted: #485370;
-  --line: #cdd4e8;
-  --accent: #3048ae;
+  --surface: #f7f0e7;
+  --text: #251833;
+  --muted: #5d4f64;
+  --line: #dacbd7;
+  --accent: #604090;
   background: var(--surface);
   color: var(--text);
   min-height: 100vh;
@@ -76,6 +76,68 @@ body:has(.folio) { margin: 0; }
   border: 1px solid #bfc9ee80; background: #101734; color: #fff; font: inherit; font-size: .875rem; cursor: pointer;
 }
 .folio-field button:hover { background: #263764; }
+.folio-progress { position: fixed; z-index: 5; top: 0; left: 0; width: 100%; height: 3px; background: #8964c0; transform: scaleX(var(--page-progress, 0)); transform-origin: left; pointer-events: none; }
+.folio h1 span { color: #885eb6; }
+.folio-brand span, .folio-button { background: #503372; }
+.folio-button:hover { background: #68478f; }
+.dog-scene {
+  position: relative; isolation: isolate; display: grid; grid-template-rows: 1fr auto; min-width: 0;
+  min-height: 22rem; aspect-ratio: 1.15; border: 1px solid #d6bbd1; border-radius: 1.3rem; overflow: hidden;
+  background: radial-gradient(circle at var(--glow-x, 55%) var(--glow-y, 35%), #fff5df 0, #ecd4ec 48%, #c9b8e4 100%);
+  box-shadow: 0 22px 60px -42px #71518e;
+}
+.dog-loading { display: grid; place-items: center; color: var(--muted); }
+.dog-orbit {
+  pointer-events: none; position: absolute; z-index: -1; inset: 10% 12% 16%; border: 1px solid #9f76b27d;
+  border-radius: 50%; transform: rotate(-22deg) scaleY(.62);
+  box-shadow: 0 0 0 25px #916bb40c, 0 0 0 50px #916bb40a;
+}
+.dog-stage { position: relative; cursor: grab; touch-action: pan-y; }
+.dog-stage:active { cursor: grabbing; }
+.dog-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.dog-stage:focus-visible { outline-offset: -5px; }
+.dog-scene figcaption {
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .6rem 1rem;
+  padding: .75rem .95rem; color: #291b36; background: #fff7edbf; border-top: 1px solid #e2cde5;
+}
+.dog-scene figcaption span { display: block; font-size: .875rem; color: #5d4768; }
+.dog-controls { display: flex; flex-wrap: wrap; gap: .35rem; }
+.dog-controls button {
+  font: inherit; font-size: .875rem; min-height: 2.5rem; padding: .3rem .55rem; border: 1px solid #ad8fbd;
+  border-radius: .45rem; color: #382448; background: #fffbf4; cursor: pointer;
+}
+.dog-controls button:hover { background: #ecdcf2; }
+.dog-controls button:disabled { opacity: .58; cursor: default; }
+[data-tilt-glow].folio-card { transform: perspective(850px) rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg)); }
+[data-tilt-glow].folio-card:hover { transform: perspective(850px) translateY(-4px) rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg)); }
+.folio [data-entered] { animation: folio-enter .66s ease-out both; }
+.folio-lab, .folio-contact { display: grid; grid-template-columns: minmax(0,.8fr) minmax(0,1fr); gap: clamp(1.5rem,5vw,4rem); align-items: start; }
+.folio-lab h2, .folio-contact h2 { margin: .5rem 0 1rem; }
+.folio-lab p:not(.folio-kicker) { color: var(--muted); }
+.folio .folio-lab .folio-field { aspect-ratio: 1.7; }
+.folio-contact form { display: grid; gap: .35rem; }
+.folio-contact label { font-weight: 650; margin-top: .38rem; }
+.folio-contact :is(input,select,textarea) {
+  width: 100%; min-height: 2.7rem; padding: .5rem .65rem; border: 1px solid #ae9cb6;
+  border-radius: .45rem; background: #fffbf5; color: #251833; font: inherit;
+}
+.folio-contact textarea { resize: vertical; }
+.folio-contact button { justify-self: start; color: white; font: inherit; border: 0; margin-top: .55rem; cursor: pointer; }
+.folio-contact button:disabled { opacity: .62; cursor: wait; }
+.folio-contact [role=status] { color: var(--accent); }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .dog-orbit { animation: dog-parallax linear both; animation-timeline: view(); }
+    @keyframes dog-parallax { from { transform: translateY(-12%) rotate(-26deg) scaleY(.62); } to { transform: translateY(28%) rotate(-12deg) scaleY(.62); } }
+  }
+}
+@media (max-width: 760px) {
+  .folio-lab, .folio-contact { grid-template-columns: 1fr; }
+  .dog-scene { min-height: 17rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-tilt-glow].folio-card:hover { transform: none; }
+}
 .folio-section { padding-block: clamp(2rem, 6vw, 4.75rem); border-top: 1px solid var(--line); scroll-margin-top: 1rem; }
 .folio h2 { font-size: clamp(2rem, 4vw, 3.65rem); line-height: 1.08; letter-spacing: -.055em; }
 .folio-sectionhead { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-bottom: 1.6rem; }

@@ -146,6 +146,7 @@ body:has(.folio) { margin: 0; }
 @media (max-width: 520px) {
   .folio-wrap { width: calc(100% - 2rem); }
   .folio-nav { align-items: flex-start; flex-direction: column; justify-content: center; gap: .55rem; padding-block: .65rem; }
+  .folio.folio-immersive { --scene-top: 5.75rem; }
   .folio-projects { grid-template-columns: 1fr; }
   .folio-timeline article { grid-template-columns: 1fr; gap: .2rem; }
   .folio-section { scroll-margin-top: 5.6rem; }

@@ -37,6 +37,7 @@ export default function Home() {
     <>
       <Head>
         <title>Aradhya Dixit | Software Engineer</title>
+        <meta name="theme-color" content="#10101b" />
         <meta name="description" content="Software engineer building web applications, mobile interfaces, and applied AI tools. Explore selected projects and experience." key="description" />
       </Head>
       <Script src="/fluid-field.js" strategy="afterInteractive" />
@@ -47,7 +48,7 @@ export default function Home() {
         <a href="#main-content" className="folio-skip">Skip to content</a>
         <header className="folio-nav folio-wrap">
           <NextLink href="/"><a className="folio-brand"><span aria-hidden="true">AD</span> Aradhya Dixit</a></NextLink>
-          <nav aria-label="Main navigation">
+          <nav aria-label="Main navigation" data-section-nav>
             <a href="#work">Work</a>
             <a href="#experience">Experience</a>
             <a href="#contact">Contact</a>
@@ -55,7 +56,8 @@ export default function Home() {
         </header>
 
         <div className="folio-wrap" id="main-content">
-          <section className="folio-hero" aria-labelledby="intro">
+          <section className="folio-hero" aria-labelledby="intro" data-parallax-scene>
+            <div className="folio-hero-glow" aria-hidden="true" data-parallax="57" />
             <div className="folio-intro">
               <p className="folio-kicker">Software engineer · Kanpur, India</p>
               <h1 id="intro">Aradhya<br />Dixit<span>.</span></h1>
@@ -76,9 +78,11 @@ export default function Home() {
             <div className="folio-projects">
               {projects.map(project => (
                 <NextLink key={project.href} href={project.href}>
-                  <a className="folio-card" data-tilt-glow>
+                  <a className="folio-card" data-tilt-glow data-reveal>
                     <div className="folio-preview">
-                      <Image src={project.image} alt={project.alt} layout="fill" objectFit="cover" sizes="(max-width: 520px) 100vw, 50vw" />
+                      <div className="folio-preview-media" data-parallax="12">
+                        <Image src={project.image} alt={project.alt} layout="fill" objectFit="cover" sizes="(max-width: 520px) 100vw, 50vw" />
+                      </div>
                     </div>
                     <div className="folio-cardcopy">
                       <p className="folio-kicker">{project.category}</p>
@@ -94,18 +98,18 @@ export default function Home() {
           <section id="experience" className="folio-section folio-history" data-reveal>
             <h2>Experience</h2>
             <div className="folio-timeline">
-              <article>
+              <article data-reveal>
                 <time dateTime="2026-07">Jul 2026</time>
                 <div>
                   <h3>Full Stack Web Developer · Sirak Studios</h3>
                   <p>Joined remotely in a part-time role through Grow Your Staff / Acube Business and Technologies Solutions Pvt. Ltd.</p>
                 </div>
               </article>
-              <article>
+              <article data-reveal>
                 <time dateTime="2023">Since 2023</time>
                 <div><h3>Freelance development</h3><p>Independent software development work.</p></div>
               </article>
-              <article>
+              <article data-reveal>
                 <time dateTime="2022">From 2022</time>
                 <div><h3>Indian Institute of Information Technology, Gwalior</h3><p>Bachelor’s studies in information technology.</p></div>
               </article>

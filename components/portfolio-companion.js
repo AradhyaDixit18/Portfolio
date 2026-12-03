@@ -203,8 +203,9 @@ export default function PortfolioCompanion() {
   }
 
   return (
-    <figure className="dog-scene" data-tilt-glow>
-      <div className="dog-orbit" aria-hidden="true" />
+    <figure className="dog-scene" data-tilt-glow data-parallax-scene>
+      <div className="dog-grid" aria-hidden="true" data-parallax="-25" />
+      <div className="dog-orbit" aria-hidden="true" data-parallax="38" />
       <div className="dog-stage" ref={stage} tabIndex={ready && !failed ? 0 : -1}
         role="group" aria-label="3D model of a voxel dog. Use arrow keys to rotate or tilt it." />
       <figcaption>

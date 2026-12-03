@@ -1,6 +1,7 @@
 import Head from 'next/head'
 import Image from 'next/image'
 import NextLink from 'next/link'
+import Script from 'next/script'
 
 const groups = [
   {
@@ -35,7 +36,9 @@ export default function Works() {
         <title>Selected Projects | Aradhya Dixit</title>
         <meta name="description" content="Explore Aradhya Dixit’s software and interface design projects." />
       </Head>
+      <Script src="/portfolio-motion.js" strategy="afterInteractive" />
       <main className="folio folio-library">
+        <div className="folio-progress" aria-hidden="true" />
         <header className="folio-nav folio-wrap">
           <NextLink href="/"><a className="folio-brand"><span aria-hidden="true">AD</span> Aradhya Dixit</a></NextLink>
           <nav aria-label="Main navigation">
@@ -51,9 +54,11 @@ export default function Works() {
               <div className="folio-projects">
                 {group.projects.map(([id, title, image, summary]) => (
                   <NextLink key={id} href={`/works/${id}`}>
-                    <a className="folio-card">
+                    <a className="folio-card" data-tilt-glow data-reveal>
                       <div className="folio-preview">
-                        <Image src={`/images/works/${image}`} alt="" layout="fill" objectFit="cover" sizes="(max-width: 520px) 100vw, 50vw" />
+                        <div className="folio-preview-media" data-parallax="12">
+                          <Image src={`/images/works/${image}`} alt="" layout="fill" objectFit="cover" sizes="(max-width: 520px) 100vw, 50vw" />
+                        </div>
                       </div>
                       <div className="folio-cardcopy">
                         <h3>{title}</h3><p>{summary}</p>

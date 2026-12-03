@@ -1,4 +1,5 @@
 body:has(.folio) { margin: 0; }
+.folio.folio-immersive { overflow-x: clip; }
 .folio {
   color-scheme: dark;
   --surface: #10101b;

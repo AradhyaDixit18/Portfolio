@@ -33,16 +33,6 @@ body:has(.folio) { margin: 0; }
   display: grid; place-items: center; width: 2.25rem; aspect-ratio: 1;
   background: #392b57; color: #edddff; font-size: .8rem; border: 1px solid #584577; border-radius: .55rem;
 }
-.folio-hero {
-  position: relative; isolation: isolate;
-  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
-  align-items: center; gap: clamp(2rem, 5vw, 5.5rem);
-  padding: clamp(3.25rem, 8vw, 7.5rem) 0;
-}
-.folio-hero-glow {
-  pointer-events: none; position: absolute; z-index: -1; inset: 5% 1% 6%;
-  background: radial-gradient(ellipse at 77% 53%, #7755fc20, transparent 66%);
-}
 [data-parallax] { translate: 0 var(--parallax-y, 0px); }
 .folio-intro { animation: folio-enter .7s cubic-bezier(.2,.65,.3,1) both; }
 @keyframes folio-enter { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
@@ -64,28 +54,6 @@ body:has(.folio) { margin: 0; }
 .folio-button:hover { background: #d4c1ff; transform: translateY(-2px); box-shadow: 0 9px 26px #a684f650; }
 .folio-textlink { text-decoration-thickness: 1px; text-underline-offset: .32em; font-weight: 650; }
 .folio-textlink:hover { color: var(--accent); }
-.folio .folio-field {
-  position: relative; min-width: 0; aspect-ratio: 1.11; overflow: hidden;
-  border-radius: 1.2rem; background: radial-gradient(ellipse at 62% 42%, #536bc4 0, #242e68 40%, #090d26 82%);
-  box-shadow: 0 26px 65px -38px #304889;
-}
-.folio-field canvas { opacity: 0; position: absolute; inset: 0; width: 100%; height: 100%; }
-.folio-field[data-fluid-ready] canvas { opacity: 1; cursor: grab; touch-action: pan-y; }
-.folio-field[data-fluid-ready] canvas:active { cursor: grabbing; }
-.folio-field canvas:focus-visible { outline-offset: -7px; border-radius: 1.2rem; }
-.folio-field figcaption {
-  position: absolute; inset: auto 0 0; display: flex; align-items: flex-end;
-  justify-content: space-between; gap: .4rem; padding: 1rem 1.15rem;
-  background: linear-gradient(transparent, #080c23e8); color: #fff; pointer-events: none;
-}
-.folio-field strong, .folio-fluid-hint { display: block; }
-.folio-fluid-hint { color: #cfdbff; font-size: .875rem; }
-.folio-field:not([data-fluid-ready]) :is(.folio-fluid-hint,[data-fluid-toggle]) { display: none; }
-.folio-field button {
-  pointer-events: auto; min-height: 2.75rem; padding: .35rem .75rem; border-radius: .45rem;
-  border: 1px solid #bfc9ee80; background: #101734; color: #fff; font: inherit; font-size: .875rem; cursor: pointer;
-}
-.folio-field button:hover { background: #263764; }
 .folio-progress { position: fixed; z-index: 5; top: 0; left: 0; width: 100%; height: 3px; background: #8964c0; transform: scaleX(var(--page-progress, 0)); transform-origin: left; pointer-events: none; }
 .dog-scene {
   position: relative; isolation: isolate; display: grid; grid-template-rows: 1fr auto; min-width: 0;
@@ -127,10 +95,8 @@ body:has(.folio) { margin: 0; }
 .folio [data-entered] { animation: folio-enter .58s ease-out; }
 .folio-timeline [data-entered]:nth-child(2) { animation-delay: .08s; }
 .folio-timeline [data-entered]:nth-child(3) { animation-delay: .16s; }
-.folio-lab, .folio-contact { display: grid; grid-template-columns: minmax(0,.8fr) minmax(0,1fr); gap: clamp(1.5rem,5vw,4rem); align-items: start; }
-.folio-lab h2, .folio-contact h2 { margin: .5rem 0 1rem; }
-.folio-lab p:not(.folio-kicker) { color: var(--muted); }
-.folio .folio-lab .folio-field { aspect-ratio: 1.7; }
+.folio-contact { display: grid; grid-template-columns: minmax(0,.8fr) minmax(0,1fr); gap: clamp(1.5rem,5vw,4rem); align-items: start; }
+.folio-contact h2 { margin: .5rem 0 1rem; }
 .folio-contact form { display: grid; gap: .35rem; }
 .folio-contact label { font-weight: 650; margin-top: .38rem; }
 .folio-contact :is(input,select,textarea) {
@@ -142,7 +108,7 @@ body:has(.folio) { margin: 0; }
 .folio-contact button:disabled { opacity: .62; cursor: wait; }
 .folio-contact [role=status] { color: var(--accent); }
 @media (max-width: 760px) {
-  .folio-lab, .folio-contact { grid-template-columns: 1fr; }
+  .folio-contact { grid-template-columns: 1fr; }
   .dog-scene { min-height: 17rem; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -174,8 +140,7 @@ body:has(.folio) { margin: 0; }
 .folio-timeline p { margin-top: .35rem; }
 .folio-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .7rem 1.5rem; border-top: 1px solid var(--line); padding-block: 1.35rem 2rem; color: var(--muted); font-size: .9rem; }
 @media (max-width: 760px) {
-  .folio-hero, .folio-history { grid-template-columns: 1fr; }
-  .folio .folio-field { aspect-ratio: 1.45; }
+  .folio-history { grid-template-columns: 1fr; }
 }
 @media (max-width: 520px) {
   .folio-wrap { width: calc(100% - 2rem); }

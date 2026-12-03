@@ -50,12 +50,14 @@ export default function PortfolioCompanion() {
     scene.add(shadow)
 
     const state = pose.current
+    const track = element.closest('[data-cinematic]')
     let live = true
     let model
     let frame = 0
     let visible = true
     let last = 0
     let time = 0
+    let scrollPose = Number(track?.style.getPropertyValue('--scene-progress')) || 0
     let pointer = null
     let gazeX = 0
     let gazeY = 0
@@ -80,8 +82,10 @@ export default function PortfolioCompanion() {
       const blend = animated ? 1 - Math.exp(-delta * 15) : 1
       const bounce = Math.max(0, 1 - (time - bounceStart) / .65)
       animal.position.y = animated ? .055 * (1 + Math.sin(time * 2)) + Math.sin(bounce * Math.PI) * .43 : 0
-      animal.rotation.y = THREE.MathUtils.lerp(animal.rotation.y, state.yaw + (animated ? gazeX * .18 + Math.sin(time * .7) * .17 : 0), blend)
-      animal.rotation.x = THREE.MathUtils.lerp(animal.rotation.x, state.pitch + (animated ? gazeY * .08 : 0), blend)
+      const orbit = animated ? scrollPose : 0
+      animal.rotation.y = THREE.MathUtils.lerp(animal.rotation.y, state.yaw + orbit * Math.PI * 1.66 + (animated ? gazeX * .21 + Math.sin(time * .7) * .11 : 0), blend)
+      animal.rotation.x = THREE.MathUtils.lerp(animal.rotation.x, state.pitch + Math.sin(orbit * Math.PI) * .18 + (animated ? gazeY * .08 : 0), blend)
+      animal.scale.setScalar(1 + Math.sin(orbit * Math.PI) * .16)
       shadow.material.opacity = .13 - animal.position.y * .09
       renderer.render(scene, camera)
       if (animated && visible && !document.hidden && model) requestDraw()
@@ -116,12 +120,12 @@ export default function PortfolioCompanion() {
 
     const abort = new AbortController()
     const listen = (node, event, handler) => node.addEventListener(event, handler, { signal: abort.signal })
-    listen(motion, 'change', event => {
-      state.paused = event.matches
-      setPaused(event.matches)
+    listen(document, 'portfolio-motion', event => {
+      state.paused = event.detail
+      setPaused(event.detail)
       requestDraw()
     })
-    state.paused = motion.matches
+    state.paused = motion.matches || document.documentElement.hasAttribute('data-motion-off')
     setPaused(state.paused)
     listen(document, 'visibilitychange', () => {
       last = 0
@@ -157,6 +161,10 @@ export default function PortfolioCompanion() {
       requestDraw()
     })
     listen(element, 'posechange', requestDraw)
+    if (track) listen(track, 'portfolio-scene', event => {
+      scrollPose = event.detail
+      requestDraw()
+    })
     listen(renderer.domElement, 'webglcontextlost', () => setFailed(true))
     const observer = new ResizeObserver(resize)
     const visibility = new IntersectionObserver(([entry]) => {
@@ -212,10 +220,6 @@ export default function PortfolioCompanion() {
         <div><strong>My voxel dog</strong><span>{failed ? '3D preview unavailable' : ready ? 'Drag or use the arrow keys to look around' : 'Loading the 3D model'}</span></div>
         {ready && !failed && <div className="dog-controls">
           <button type="button" disabled={paused} onClick={() => changePose({ action: pose.current.action + 1 })}>Jump</button>
-          <button type="button" onClick={() => {
-            setPaused(!paused)
-            changePose({ paused: !paused })
-          }}>{paused ? 'Play' : 'Pause'}</button>
           <button type="button" onClick={() => changePose({ yaw: initialYaw, pitch: 0, reset: pose.current.reset + 1 })}>Reset</button>
         </div>}
       </figcaption>

@@ -43,7 +43,8 @@ export default function Home() {
       <Script src="/fluid-field.js" strategy="afterInteractive" />
       <Script src="/portfolio-motion.js" strategy="afterInteractive" />
       {email.service && <Script src="/portfolio-mail.js" strategy="afterInteractive" />}
-      <main id="content" className="folio">
+      <main id="content" className="folio folio-immersive">
+        <div className="immersive-backdrop" data-fluid="personal" aria-hidden="true"><canvas /></div>
         <div className="folio-progress" aria-hidden="true" />
         <a href="#main-content" className="folio-skip">Skip to content</a>
         <header className="folio-nav folio-wrap">
@@ -55,10 +56,11 @@ export default function Home() {
           </nav>
         </header>
 
-        <div className="folio-wrap" id="main-content">
-          <section className="folio-hero" aria-labelledby="intro" data-parallax-scene>
-            <div className="folio-hero-glow" aria-hidden="true" data-parallax="57" />
-            <div className="folio-intro">
+        <div id="main-content">
+          <section className="cinematic-track" aria-labelledby="intro" data-cinematic>
+            <div className="cinematic-stage folio-wrap" data-cinematic-stage data-parallax-scene>
+              <div className="scene-horizon" data-parallax="-28" aria-hidden="true" />
+              <div className="scene-copy folio-intro">
               <p className="folio-kicker">Software engineer · Kanpur, India</p>
               <h1 id="intro">Aradhya<br />Dixit<span>.</span></h1>
               <p className="folio-lede">I build web applications, mobile interfaces, and applied AI tools.</p>
@@ -66,10 +68,25 @@ export default function Home() {
                 <a className="folio-button" href="#work">Explore my work</a>
                 <a className="folio-textlink" href="#contact">Get in touch</a>
               </div>
+              </div>
+              <div className="scene-art"><PortfolioCompanion /></div>
+              <div className="scene-toolbar">
+                <nav className="scene-chapters" aria-label="Intro animation chapters">
+                  <button type="button" data-scene-step>Intro</button>
+                  <button type="button" data-scene-step>Orbit</button>
+                  <button type="button" data-scene-step>Final view</button>
+                </nav>
+                <div className="scene-captions">
+                  <p>Scroll to move through the scene.</p>
+                  <p>Drag the voxel dog to change your view.</p>
+                  <p>Explore the projects below.</p>
+                </div>
+                <button className="scene-motion" type="button" data-motion-toggle>Pause motion</button>
+              </div>
             </div>
-            <PortfolioCompanion />
           </section>
 
+          <div className="folio-wrap">
           <section id="work" className="folio-section" data-reveal>
             <div className="folio-sectionhead">
               <h2>Selected work</h2>
@@ -116,20 +133,6 @@ export default function Home() {
             </div>
           </section>
 
-          <section id="lab" className="folio-section folio-lab" data-reveal>
-            <div>
-              <p className="folio-kicker">Interactive graphics</p>
-              <h2>Fluid study</h2>
-              <p>Drag across the canvas to bend the current, or focus it and press Enter.</p>
-            </div>
-            <figure className="folio-field" data-fluid="personal">
-              <canvas tabIndex={-1} aria-label="Interactive fluid artwork. Press Enter or Space to stir." role="button" />
-              <figcaption>
-                <span className="folio-fluid-hint">Drag to stir the field</span>
-                <button type="button" data-fluid-toggle>Pause motion</button>
-              </figcaption>
-            </figure>
-          </section>
           <section id="contact" className="folio-section folio-contact" data-reveal>
             <div>
               <p className="folio-kicker">Contact</p>
@@ -151,6 +154,7 @@ export default function Home() {
               <p role="status" aria-live="polite" />
             </form>
           </section>
+          </div>
         </div>
 
         <footer className="folio-footer folio-wrap">

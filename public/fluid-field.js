@@ -7,6 +7,7 @@
     precision mediump float;
     uniform vec2 size;
     uniform float time;
+    uniform float depth;
     uniform vec3 tint;
     uniform vec3 deep;
     uniform vec3 ink;
@@ -30,7 +31,8 @@
         float power = exp(-8.0 * dot(d,d)) * wake[i].z;
         p += vec2(-d.y, d.x) * power * 1.55;
       }
-      float phase = time * .18;
+      float phase = time * .18 + depth * 3.4;
+      p.y += p.x * (.18 + depth * .28) + .12 * sin(depth * 5.);
       vec2 current = vec2(noise(p*2.4 + phase), noise(p*2.7 - phase + 6.));
       vec2 flow = p + (current-.5)*.52;
       float curve = abs(flow.y + .17*sin(flow.x*3.6+phase) + .075*cos(flow.x*6.4-phase));
@@ -38,7 +40,8 @@
       float filament = pow(.5+.5*cos(curve*63. + noise(flow*5.)*4.), 4.) * envelope;
       float halo = exp(-curve*4.3 - abs(p.x)*1.35);
       vec3 color = mix(ink, deep, clamp(halo*.88,0.,1.));
-      color += tint * (filament*.62 + envelope*.23);
+      float echo = exp(-abs(flow.y - .39 + .19*sin(flow.x*2.3-phase))*7.) * exp(-abs(p.x)*.48);
+      color += tint * (filament*.72 + envelope*.22 + echo*.08);
       color += tint * max(0.,noise(gl_FragCoord.xy)*.073-.041);
       gl_FragColor = vec4(color,1.);
     }
@@ -46,8 +49,7 @@
 
   function mount(field) {
     const canvas = field.querySelector('canvas')
-    const button = field.querySelector('[data-fluid-toggle]')
-    const gl = canvas.getContext('webgl', { alpha: false, antialias: false })
+    const gl = canvas?.getContext('webgl', { alpha: false, antialias: false, powerPreference: 'low-power' })
     if (!gl) return
 
     const program = gl.createProgram()
@@ -72,10 +74,11 @@
     const uniform = name => gl.getUniformLocation(program, name)
     const size = uniform('size')
     const time = uniform('time')
+    const depthUniform = uniform('depth')
     const wakeUniform = uniform('wake[0]')
     const palette = field.dataset.fluid === 'studio'
       ? [[.96, .15, .19], [.33, .038, .073], [.047, .027, .047]]
-      : [[.34, .48, .93], [.085, .15, .4], [.025, .036, .098]]
+      : [[.52, .35, .99], [.14, .08, .32], [.042, .035, .085]]
     for (const [index, name] of ['tint', 'deep', 'ink'].entries()) {
       gl.uniform3fv(uniform(name), palette[index])
     }
@@ -83,21 +86,28 @@
     const motion = matchMedia('(prefers-reduced-motion: reduce)')
     const wakes = new Float32Array(24)
     let visible = false
-    let paused = motion.matches
+    let paused = motion.matches || document.documentElement.hasAttribute('data-motion-off')
     let frame = 0
     let previous
     let elapsed = 0
-    let activePointer
+    let depth = 0
+    let goalDepth = 0
     let nextWake = 0
     let lastWake = 0
 
     function draw(timestamp) {
       frame = 0
+      if (previous && timestamp - previous < 28 && !paused) {
+        frame = requestAnimationFrame(draw)
+        return
+      }
       const delta = previous ? Math.min((timestamp - previous) / 1000, .06) : 0
       previous = timestamp
       if (!paused) elapsed += delta
+      depth += (goalDepth - depth) * Math.min(1, delta * 5)
       for (let i = 2; i < wakes.length; i += 3) wakes[i] *= Math.exp(-delta * 2.8)
       gl.uniform1f(time, elapsed)
+      gl.uniform1f(depthUniform, depth)
       gl.uniform3fv(wakeUniform, wakes)
       gl.drawArrays(gl.TRIANGLES, 0, 3)
       if (!paused && visible && !document.hidden) frame = requestAnimationFrame(draw)
@@ -107,11 +117,10 @@
       cancelAnimationFrame(frame)
       previous = undefined
       frame = requestAnimationFrame(draw)
-      button.textContent = paused ? 'Play motion' : 'Pause motion'
     }
 
     function resize() {
-      const scale = Math.min(devicePixelRatio, 1.25, 1050 / canvas.clientWidth)
+      const scale = Math.min(devicePixelRatio, 1, 940 / Math.max(canvas.clientWidth, canvas.clientHeight))
       canvas.width = Math.max(1, Math.round(canvas.clientWidth * scale))
       canvas.height = Math.max(1, Math.round(canvas.clientHeight * scale))
       gl.viewport(0, 0, canvas.width, canvas.height)
@@ -124,38 +133,20 @@
       nextWake = (nextWake + 1) % 8
     }
 
-    function stirAtPointer(event, strength) {
-      const bounds = canvas.getBoundingClientRect()
-      stir((event.clientX - bounds.left) / bounds.width, 1 - (event.clientY - bounds.top) / bounds.height, strength)
-    }
-
     const controller = new AbortController()
-    const listen = (target, event, handler) => target.addEventListener(event, handler, { signal: controller.signal })
-    listen(canvas, 'pointerdown', event => {
-      if (paused || event.button !== 0 || activePointer !== undefined) return
-      activePointer = event.pointerId
-      canvas.setPointerCapture(event.pointerId)
-      stirAtPointer(event, 1.15)
-    })
-    listen(canvas, 'pointermove', event => {
-      if (paused || event.pointerId !== activePointer || event.timeStamp - lastWake < 24) return
+    const listen = (target, event, handler) => target.addEventListener(event, handler, { passive: true, signal: controller.signal })
+    listen(window, 'pointermove', event => {
+      if (paused || event.pointerType !== 'mouse' || event.timeStamp - lastWake < 48) return
       lastWake = event.timeStamp
-      stirAtPointer(event, .87)
+      stir(event.clientX / innerWidth, 1 - event.clientY / innerHeight, event.buttons ? .9 : .43)
     })
-    listen(canvas, 'lostpointercapture', () => { activePointer = undefined })
-    listen(canvas, 'keydown', event => {
-      if (paused || !['Enter', ' '].includes(event.key)) return
-      event.preventDefault()
-      stir(.36 + Math.random() * .28, .4 + Math.random() * .2, 1.35)
-    })
-    listen(button, 'click', () => {
-      paused = !paused
+    function scroll() {
+      goalDepth = Math.min(1, window.scrollY / Math.max(1, innerHeight * 1.65))
+    }
+    listen(window, 'scroll', scroll)
+    listen(document, 'portfolio-motion', event => {
+      paused = event.detail
       if (paused) wakes.fill(0)
-      update()
-    })
-    listen(motion, 'change', event => {
-      paused = event.matches
-      wakes.fill(0)
       update()
     })
     listen(document, 'visibilitychange', update)
@@ -177,14 +168,13 @@
       gl.deleteBuffer(buffer)
       gl.deleteProgram(program)
       field.removeAttribute('data-fluid-ready')
-      canvas.tabIndex = -1
     }
     listen(canvas, 'webglcontextlost', cleanup)
     layout.observe(canvas)
     observer.observe(field)
     lifetime.observe(document.body, { childList: true, subtree: true })
     field.dataset.fluidReady = 'true'
-    canvas.tabIndex = 0
+    scroll()
     resize()
   }
 
